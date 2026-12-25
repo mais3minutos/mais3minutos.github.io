@@ -2,6 +2,7 @@
  {
   "id": "samuel-xavier-vitoria",
   "data": "25/12/2026",
+  "pasta": "transferencias",
   "titulo": "Samuel Xavier acerta com o Vitória",
   "selo": "Mercado",
   "times": [
@@ -25,6 +26,7 @@
  {
   "id": "vini-jr-flamengo",
   "data": "25/12/2026",
+  "pasta": "declaracoes",
   "titulo": "Vini Jr: no Brasil, só no Flamengo",
   "selo": "Declaração",
   "times": [
@@ -43,6 +45,7 @@
  {
   "id": "palmeiras-premiacao",
   "data": "25/12/2026",
+  "pasta": "times",
   "titulo": "Tetra rendeu R$ 193,6 milhões",
   "selo": "Oficial",
   "times": [
@@ -65,6 +68,7 @@
  {
   "id": "vojvoda-fortaleza",
   "data": "25/12/2026",
+  "pasta": "times",
   "titulo": "Vojvoda fica no Fortaleza em 2027",
   "selo": "Oficial",
   "times": [
@@ -83,6 +87,7 @@
  {
   "id": "corinthians-40-milhoes",
   "data": "25/12/2026",
+  "pasta": "times",
   "titulo": "Timão recebe R$ 40 mi e paga salários",
   "selo": "Bastidores",
   "times": [

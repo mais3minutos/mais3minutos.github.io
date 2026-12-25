@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Posts do +3 Minutos</title>
-<meta name="claude:search" content="Site com posts de futebol prontos para o Instagram do +3 Minutos. Cada post traz a arte, a legenda com botão de copiar, um botão de salvar a imagem e os links das fontes. A pessoa filtra por time ou busca por jogador. Visual escuro com dourado, como um mural de cards de notícia ou banco de conteúdo para redes sociais.">
+<meta name="claude:search" content="Site com posts de futebol prontos para o Instagram do +3 Minutos. Cada post traz a arte, a legenda com botão de copiar, um botão de salvar a imagem e os links das fontes. Os posts ficam separados por dia de postagem e, em cada dia, nas pastas Times, Transferências, Declarações e Fofocas. A pessoa filtra por dia, pasta ou time. Visual escuro com dourado, como um mural de cards de notícia ou banco de conteúdo para redes sociais.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="Posts de futebol prontos: copie a legenda, salve a imagem e poste.">
 <meta property="og:title" content="Posts do +3 Minutos">
@@ -14,25 +14,37 @@
 <style>
 :root{color-scheme:dark;--bg:#111417;--ink:#f4f4f2;--soft:#b9bcc0;--line:#353a40;--gold:#ffb93a}
 *{box-sizing:border-box;min-width:0}
-html{scroll-padding-top:20px}
+html{scroll-padding-top:96px}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,"Segoe UI",Arial,sans-serif;overflow-x:clip}
 header,main,footer{max-width:1120px;margin:auto;padding-inline:max(16px,4vw)}
-header{padding-block:24px 8px}
+header{padding-block:24px 22px}
 .brand{display:flex;gap:16px;align-items:center}
 .brand img{width:84px;height:auto;flex:none}
 h1{font:400 clamp(32px,6vw,48px)/1.08 Anton,Impact,sans-serif;margin:0}
 .brand p{margin:6px 0 0;color:var(--soft)}
 form{display:grid;gap:12px;margin-top:22px}
 input{width:100%;min-height:48px;padding:0 14px;font:inherit;color:var(--ink);background:#1b1f24;border:1px solid var(--line);border-radius:4px}
-#times{display:flex;gap:8px;overflow-x:auto;padding:3px 3px 12px;scrollbar-width:thin}
+label{display:grid;gap:6px;color:var(--soft);font-size:15px}
+select{width:100%;min-height:48px;padding:0 12px;font:inherit;font-size:16px;color:var(--ink);background:#1b1f24;border:1px solid var(--line);border-radius:4px}
+.escolhas{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+#pastas{display:flex;flex-wrap:wrap;gap:8px}
 button{font:700 16px/1.2 Inter,"Segoe UI",Arial,sans-serif;min-height:46px;padding:0 18px;border:1px solid var(--gold);border-radius:4px;background:none;color:var(--gold);cursor:pointer}
-#times button{flex:none;border-color:var(--line);color:var(--ink);font-weight:500}
-#times button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+#pastas button{padding:0 14px;border-color:var(--line);color:var(--ink);font-weight:500}
+#pastas button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .copiar{background:var(--gold);color:#111}
-button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid #fff;outline-offset:2px}
-article{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(20px,4vw,44px);padding-block:32px;border-top:1px solid var(--line)}
+button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid #fff;outline-offset:2px}
+article{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(20px,4vw,44px);padding-block:20px 36px}
 article>img{width:100%;height:auto;display:block;background:#1b1f24}
-h2{font:400 clamp(25px,3.6vw,34px)/1.15 Anton,Impact,sans-serif;margin:4px 0 14px}
+details{border-top:1px solid var(--line)}
+summary{position:sticky;top:0;z-index:1;display:flex;align-items:center;gap:14px;min-height:76px;padding-block:12px;background:var(--bg);cursor:pointer;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"";flex:none;width:11px;height:11px;margin:0 6px 0 auto;border:solid var(--gold);border-width:0 3px 3px 0;transform:rotate(45deg)}
+details[open]>summary::after{transform:rotate(-135deg)}
+h2{font:400 clamp(24px,4vw,36px)/1.15 Anton,Impact,sans-serif;margin:0}
+.conta{display:block;color:var(--soft);font-size:15px}
+h3{font:700 21px/1.3 Inter,"Segoe UI",Arial,sans-serif;color:var(--gold);margin:20px 0 0}
+h4{font:700 18px/1.3 Inter,"Segoe UI",Arial,sans-serif;margin:16px 0 0}
+h5{font:400 clamp(25px,3.6vw,34px)/1.15 Anton,Impact,sans-serif;margin:4px 0 14px}
 .meta{margin:0;color:var(--gold);font-weight:700}
 .status{margin:0 0 16px;color:var(--soft)}
 .legenda{white-space:pre-wrap;overflow-wrap:anywhere;margin:0 0 20px}
@@ -49,14 +61,15 @@ footer p{max-width:68ch;margin:0}
 <body>
 <header>
   <div class="brand"><img src="img/logo.png" alt="Logo do +3 Minutos" width="300" height="306"><div><h1>Posts do +3 Minutos</h1><p>Copie a legenda, salve a imagem e poste.</p></div></div>
-  <form id="filtros"><input id="busca" type="search" placeholder="Buscar jogador, time ou assunto" aria-label="Buscar posts" autocomplete="off"><div id="times" role="group" aria-label="Filtrar por time"></div></form>
+  <form id="filtros"><input id="busca" type="search" placeholder="Buscar jogador, time ou assunto" aria-label="Buscar posts" autocomplete="off"><div class="escolhas"><label>Dia da postagem<select id="dia"></select></label><label>Time<select id="time"></select></label></div><div id="pastas" role="group" aria-label="Escolher a pasta"></div></form>
 </header>
 <main><p id="aviso" role="status">Carregando os posts…</p><div id="lista"></div></main>
 <footer><p>Confira a notícia antes de postar, porque ela pode ter mudado. As fotos pertencem aos autores creditados em cada post: o crédito não substitui a autorização de uso.</p></footer>
 <script>
 {
 const $=i=>document.getElementById(i);
-let posts=[],time='Todos',salvar=null;
+const PASTAS=[['times','Times'],['transferencias','Transferências'],['declaracoes','Declarações'],['fofocas','Fofocas'],['outros','Outros']];
+let posts=[],pasta='',salvar=null;
 const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
 const norm=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
 async function copiar(b,p,texto){
@@ -78,23 +91,53 @@ function card(p){
   const d=el('div'),l=el('p','legenda',p.legenda),ac=el('div','acoes'),c=el('button','copiar','Copiar legenda');
   c.type='button';c.onclick=()=>copiar(c,p,l);ac.append(c);
   if(salvar){const s=el('button','','Salvar imagem');s.type='button';s.onclick=()=>baixar(s,p);ac.append(s)}
-  d.append(el('p','meta',p.selo+' · '+p.data),el('h2','',p.titulo),el('p','status',p.situacao),l,ac);
+  d.append(el('p','meta',p.times.join(' e ')+' · '+p.selo),el('h5','',p.titulo),el('p','status',p.situacao),l,ac);
   if(!salvar)d.append(el('p','dica','Para salvar a imagem, segure o dedo nela. No computador, clique com o botão direito.'));
   const f=el('p','fontes','Fontes: ');
   p.fontes.filter(x=>x.url.startsWith('https://')).forEach((x,i)=>{if(i)f.append(', ');const k=el('a','',x.nome);k.href=x.url;k.target='_blank';k.rel='noopener';f.append(k)});
   d.append(f);a.append(im,d);return a;
 }
+const ordem=d=>d.split('/').reverse().join('');
+const pastaDe=p=>PASTAS.some(x=>x[0]===p.pasta)?p.pasta:'outros';
+const quantos=n=>n+(n===1?' post':' posts');
+const unicos=l=>[...new Set(l)];
+function blocoDia(dia,lista,aberto){
+  const d=el('details');d.id='dia-'+ordem(dia);d.open=aberto;
+  const [a,m,n]=dia.split('/').reverse().map(Number);
+  const s=el('summary'),t=el('div');
+  t.append(el('h2','','Postagens do dia '+dia),el('span','conta',new Date(a,m-1,n).toLocaleDateString('pt-BR',{weekday:'long'})+', '+quantos(lista.length)));
+  s.append(t);d.append(s);
+  for(const [id,nome] of PASTAS){
+    const v=lista.filter(p=>pastaDe(p)===id);if(!v.length)continue;
+    const c=el('section');c.append(el('h3','',nome));
+    if(id==='times')for(const time of unicos(v.map(p=>p.times[0])).sort((x,y)=>x.localeCompare(y,'pt-BR')))c.append(el('h4','',time),...v.filter(p=>p.times[0]===time).map(card));
+    else c.append(...v.map(card));
+    d.append(c);
+  }
+  return d;
+}
 function mostrar(){
-  const q=norm($('busca').value.trim());
-  const v=posts.filter(p=>(time==='Todos'||p.times.includes(time))&&norm(p.titulo+' '+p.legenda+' '+p.times.join(' ')).includes(q));
-  $('lista').replaceChildren(...v.map(card));
+  const q=norm($('busca').value.trim()),dia=$('dia').value,time=$('time').value;
+  const base=posts.filter(p=>(!dia||p.data===dia)&&(!time||p.times.includes(time))&&norm(p.titulo+' '+p.legenda+' '+p.times.join(' ')).includes(q));
+  const v=base.filter(p=>!pasta||pastaDe(p)===pasta);
+  $('pastas').replaceChildren(...[['','Todas'],...PASTAS].map(([id,nome])=>{
+    const n=id?base.filter(p=>pastaDe(p)===id).length:base.length;
+    if(id==='outros'&&!n&&pasta!=='outros')return null;
+    const b=el('button','',nome+' ('+n+')');b.type='button';b.setAttribute('aria-pressed',id===pasta);
+    b.onclick=()=>{pasta=id;mostrar();$('pastas').querySelector('[aria-pressed=true]').focus()};return b}).filter(Boolean));
+  const dias=unicos(v.map(p=>p.data)).sort((x,y)=>ordem(y).localeCompare(ordem(x)));
+  const filtrou=!!(q||dia||time||pasta);
+  $('lista').replaceChildren(...dias.map((x,i)=>blocoDia(x,v.filter(p=>p.data===x),filtrou||i===0)));
   $('aviso').hidden=v.length>0;
-  if(!v.length)$('aviso').textContent=posts.length?'Nenhum post com esse filtro. Tente outro time ou limpe a busca.':'Ainda não há posts.';
+  if(!v.length)$('aviso').textContent=posts.length?'Nenhum post aqui ainda. Escolha outra pasta, outro dia ou outro time.':'Ainda não há posts.';
 }
 function filtros(){
-  $('times').replaceChildren(...['Todos',...new Set(posts.flatMap(p=>p.times))].map(t=>{const b=el('button','',t);b.type='button';b.setAttribute('aria-pressed',t===time);b.onclick=()=>{time=t;[...$('times').children].forEach(x=>x.setAttribute('aria-pressed',x===b));mostrar()};return b}));
+  const op=(v,t)=>{const o=el('option','',t);o.value=v;return o};
+  $('dia').replaceChildren(op('','Todos os dias'),...unicos(posts.map(p=>p.data)).sort((x,y)=>ordem(y).localeCompare(ordem(x))).map(x=>op(x,x+' ('+posts.filter(p=>p.data===x).length+')')));
+  $('time').replaceChildren(op('','Todos os times'),...unicos(posts.flatMap(p=>p.times)).sort((x,y)=>x.localeCompare(y,'pt-BR')).map(x=>op(x,x)));
 }
-const ir=()=>{const id=location.hash.slice(1);if(!posts.some(p=>p.id===id))return;if(!$(id)){time='Todos';$('busca').value='';filtros();mostrar()}$(id).scrollIntoView()};
+const ir=()=>{const id=location.hash.slice(1),p=posts.find(p=>p.id===id||'dia-'+ordem(p.data)===id);if(!p)return;if(!$(id)){pasta='';$('busca').value=$('dia').value=$('time').value='';mostrar()}$('dia-'+ordem(p.data)).open=true;$(id).scrollIntoView()};
+$('dia').onchange=$('time').onchange=mostrar;
 $('filtros').onsubmit=e=>e.preventDefault();
 $('busca').oninput=mostrar;
 addEventListener('hashchange',ir);
