@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Posts do +3 Minutos</title>
+<meta name="claude:search" content="Site com posts de futebol prontos para o Instagram do +3 Minutos. Cada post traz a arte, a legenda com botão de copiar, um botão de salvar a imagem e os links das fontes. A pessoa filtra por time ou busca por jogador. Visual escuro com dourado, como um mural de cards de notícia ou banco de conteúdo para redes sociais.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Posts de futebol prontos: copie a legenda, salve a imagem e poste.">
+<meta property="og:title" content="Posts do +3 Minutos">
+<meta property="og:description" content="Posts de futebol prontos: copie a legenda, salve a imagem e poste.">
+<meta property="og:image" content="https://mais3minutos.github.io/img/logo.png">
+<link rel="icon" type="image/png" href="img/logo.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;700&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#111417;--ink:#f4f4f2;--soft:#b9bcc0;--line:#353a40;--gold:#ffb93a}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:20px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,"Segoe UI",Arial,sans-serif;overflow-x:clip}
+header,main,footer{max-width:1120px;margin:auto;padding-inline:max(16px,4vw)}
+header{padding-block:24px 8px}
+.brand{display:flex;gap:16px;align-items:center}
+.brand img{width:84px;height:auto;flex:none}
+h1{font:400 clamp(32px,6vw,48px)/1.08 Anton,Impact,sans-serif;margin:0}
+.brand p{margin:6px 0 0;color:var(--soft)}
+form{display:grid;gap:12px;margin-top:22px}
+input{width:100%;min-height:48px;padding:0 14px;font:inherit;color:var(--ink);background:#1b1f24;border:1px solid var(--line);border-radius:4px}
+#times{display:flex;gap:8px;overflow-x:auto;padding:3px 3px 12px;scrollbar-width:thin}
+button{font:700 16px/1.2 Inter,"Segoe UI",Arial,sans-serif;min-height:46px;padding:0 18px;border:1px solid var(--gold);border-radius:4px;background:none;color:var(--gold);cursor:pointer}
+#times button{flex:none;border-color:var(--line);color:var(--ink);font-weight:500}
+#times button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.copiar{background:var(--gold);color:#111}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid #fff;outline-offset:2px}
+article{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(20px,4vw,44px);padding-block:32px;border-top:1px solid var(--line)}
+article>img{width:100%;height:auto;display:block;background:#1b1f24}
+h2{font:400 clamp(25px,3.6vw,34px)/1.15 Anton,Impact,sans-serif;margin:4px 0 14px}
+.meta{margin:0;color:var(--gold);font-weight:700}
+.status{margin:0 0 16px;color:var(--soft)}
+.legenda{white-space:pre-wrap;overflow-wrap:anywhere;margin:0 0 20px}
+.acoes{display:flex;flex-wrap:wrap;gap:10px}
+.dica{margin:12px 0 0;color:var(--soft);font-size:15px}
+.fontes{margin:16px 0 0;font-size:15px;color:var(--soft)}
+a{color:var(--ink);text-underline-offset:3px}
+#aviso{padding:40px 0;color:var(--soft)}
+footer{padding-block:24px 48px;border-top:1px solid var(--line);color:var(--soft);font-size:15px}
+footer p{max-width:68ch;margin:0}
+@media(max-width:680px){article{grid-template-columns:minmax(0,1fr)}.acoes button{flex:1 1 150px}.brand img{width:68px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand"><img src="img/logo.png" alt="Logo do +3 Minutos" width="300" height="306"><div><h1>Posts do +3 Minutos</h1><p>Copie a legenda, salve a imagem e poste.</p></div></div>
+  <form id="filtros"><input id="busca" type="search" placeholder="Buscar jogador, time ou assunto" aria-label="Buscar posts" autocomplete="off"><div id="times" role="group" aria-label="Filtrar por time"></div></form>
+</header>
+<main><p id="aviso" role="status">Carregando os posts…</p><div id="lista"></div></main>
+<footer><p>Confira a notícia antes de postar, porque ela pode ter mudado. As fotos pertencem aos autores creditados em cada post: o crédito não substitui a autorização de uso.</p></footer>
+<script>
+{
+const $=i=>document.getElementById(i);
+let posts=[],time='Todos',salvar=null;
+const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
+const norm=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+async function copiar(b,p,texto){
+  let ok=false;
+  try{await navigator.clipboard.writeText(p.legenda);ok=true}
+  catch(e){const r=document.createRange();r.selectNodeContents(texto);const s=getSelection();s.removeAllRanges();s.addRange(r);try{ok=document.execCommand('copy')}catch(_){}}
+  b.textContent=ok?'Legenda copiada':'Texto selecionado, copie';
+  setTimeout(()=>b.textContent='Copiar legenda',2200);
+}
+async function baixar(b,p){
+  b.disabled=true;
+  try{const r=await fetch(p.imagem);if(!r.ok)throw 0;await salvar.save({filename:'mais3minutos-'+p.id+'.jpg',data:await r.blob()});b.textContent='Imagem salva'}
+  catch(e){b.textContent='Não salvou, tente de novo'}
+  b.disabled=false;setTimeout(()=>b.textContent='Salvar imagem',2500);
+}
+function card(p){
+  const a=el('article');a.id=p.id;
+  const im=el('img');im.src=p.imagem;im.alt='Arte do post: '+p.titulo;im.width=1440;im.height=1800;im.loading='lazy';
+  const d=el('div'),l=el('p','legenda',p.legenda),ac=el('div','acoes'),c=el('button','copiar','Copiar legenda');
+  c.type='button';c.onclick=()=>copiar(c,p,l);ac.append(c);
+  if(salvar){const s=el('button','','Salvar imagem');s.type='button';s.onclick=()=>baixar(s,p);ac.append(s)}
+  d.append(el('p','meta',p.selo+' · '+p.data),el('h2','',p.titulo),el('p','status',p.situacao),l,ac);
+  if(!salvar)d.append(el('p','dica','Para salvar a imagem, segure o dedo nela. No computador, clique com o botão direito.'));
+  const f=el('p','fontes','Fontes: ');
+  p.fontes.filter(x=>x.url.startsWith('https://')).forEach((x,i)=>{if(i)f.append(', ');const k=el('a','',x.nome);k.href=x.url;k.target='_blank';k.rel='noopener';f.append(k)});
+  d.append(f);a.append(im,d);return a;
+}
+function mostrar(){
+  const q=norm($('busca').value.trim());
+  const v=posts.filter(p=>(time==='Todos'||p.times.includes(time))&&norm(p.titulo+' '+p.legenda+' '+p.times.join(' ')).includes(q));
+  $('lista').replaceChildren(...v.map(card));
+  $('aviso').hidden=v.length>0;
+  if(!v.length)$('aviso').textContent=posts.length?'Nenhum post com esse filtro. Tente outro time ou limpe a busca.':'Ainda não há posts.';
+}
+function filtros(){
+  $('times').replaceChildren(...['Todos',...new Set(posts.flatMap(p=>p.times))].map(t=>{const b=el('button','',t);b.type='button';b.setAttribute('aria-pressed',t===time);b.onclick=()=>{time=t;[...$('times').children].forEach(x=>x.setAttribute('aria-pressed',x===b));mostrar()};return b}));
+}
+const ir=()=>{const id=location.hash.slice(1);if(!posts.some(p=>p.id===id))return;if(!$(id)){time='Todos';$('busca').value='';filtros();mostrar()}$(id).scrollIntoView()};
+$('filtros').onsubmit=e=>e.preventDefault();
+$('busca').oninput=mostrar;
+addEventListener('hashchange',ir);
+fetch('posts.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw 0;return r.json()}).then(j=>{posts=j;filtros();mostrar();ir()}).catch(()=>{$('aviso').textContent='Os posts não carregaram. Atualize a página para tentar de novo.'});
+if(window.claude?.use)claude.use('downloads').then(d=>{if(d){salvar=d;if(posts.length)mostrar()}}).catch(()=>{});
+else salvar={async save({filename,data}){const u=URL.createObjectURL(data),k=el('a');k.href=u;k.download=filename;document.body.append(k);k.click();k.remove();setTimeout(()=>URL.revokeObjectURL(u),30000)}};
+}
+</script>
+</body>
+</html>
