@@ -1,0 +1,42 @@
+/* Gerado por modelo/montar.py a partir de modelo/camisas.json */
+.c-athletico-pr::before{--c:linear-gradient(90deg,#d50000 0.0% 14.3%,#111 14.3% 28.6%,#d50000 28.6% 42.9%,#111 42.9% 57.1%,#d50000 57.1% 71.4%,#111 71.4% 85.7%,#d50000 85.7% 100.0%)}
+.c-atletico-mg::before{--c:linear-gradient(90deg,#111 0.0% 14.3%,#fff 14.3% 28.6%,#111 28.6% 42.9%,#fff 42.9% 57.1%,#111 57.1% 71.4%,#fff 71.4% 85.7%,#111 85.7% 100.0%)}
+.c-bahia::before{--c:linear-gradient(to top right,#fff 38%,#0033a0 38% 50%,#e30613 50% 62%,#fff 62%)}
+.c-bragantino::before{--c:linear-gradient(90deg,#e30613 0 14%,#fff 14% 86%,#e30613 86%)}
+.c-corinthians::before{--c:linear-gradient(90deg,#111 0 14%,#fff 14% 86%,#111 86%)}
+.c-coritiba::before{--c:linear-gradient(180deg,#fff 0 38%,#00543c 38% 49%,#fff 49% 54%,#00543c 54% 65%,#fff 65%)}
+.c-cruzeiro::before{--c:linear-gradient(90deg,#fff 0 14%,#003a9b 14% 86%,#fff 86%)}
+.c-flamengo::before{--c:linear-gradient(180deg,#c8102e 0.0% 16.7%,#111 16.7% 33.3%,#c8102e 33.3% 50.0%,#111 50.0% 66.7%,#c8102e 66.7% 83.3%,#111 83.3% 100.0%)}
+.c-fluminense::before{--c:linear-gradient(90deg,#7a0026 0.0% 14.3%,#00613c 14.3% 28.6%,#fff 28.6% 42.9%,#7a0026 42.9% 57.1%,#00613c 57.1% 71.4%,#fff 71.4% 85.7%,#7a0026 85.7% 100.0%)}
+.c-fortaleza::before{--c:linear-gradient(180deg,#0033a0 0.0% 16.7%,#e30613 16.7% 33.3%,#fff 33.3% 50.0%,#0033a0 50.0% 66.7%,#e30613 66.7% 83.3%,#fff 83.3% 100.0%)}
+.c-gremio::before{--c:linear-gradient(90deg,#0d80bf 0.0% 14.3%,#111 14.3% 28.6%,#fff 28.6% 42.9%,#0d80bf 42.9% 57.1%,#111 57.1% 71.4%,#fff 71.4% 85.7%,#0d80bf 85.7% 100.0%)}
+.c-juventude::before{--c:linear-gradient(90deg,#007b2b 0.0% 14.3%,#fff 14.3% 28.6%,#007b2b 28.6% 42.9%,#fff 42.9% 57.1%,#007b2b 57.1% 71.4%,#fff 71.4% 85.7%,#007b2b 85.7% 100.0%)}
+.c-mirassol::before{--c:linear-gradient(90deg,#006030 0 14%,#fe0 14% 86%,#006030 86%)}
+.c-novorizontino::before{--c:linear-gradient(90deg,#ffd000 0.0% 14.3%,#111 14.3% 28.6%,#ffd000 28.6% 42.9%,#111 42.9% 57.1%,#ffd000 57.1% 71.4%,#111 71.4% 85.7%,#ffd000 85.7% 100.0%)}
+.c-palmeiras::before{--c:linear-gradient(90deg,#fff 0 14%,#006437 14% 86%,#fff 86%)}
+.c-santos::before{--c:linear-gradient(90deg,#c9c4b8 0 14%,#fff 14% 86%,#c9c4b8 86%)}
+.c-sao-paulo::before{--c:linear-gradient(180deg,#fff 0 38%,#e30613 38% 49%,#fff 49% 54%,#111 54% 65%,#fff 65%)}
+.c-vasco::before{--c:linear-gradient(to top right,#111 40%,#fff 40% 60%,#111 60%)}
+.c-vila-nova::before{--c:linear-gradient(90deg,#fff 0 14%,#e00000 14% 86%,#fff 86%)}
+.c-vitoria::before{--c:linear-gradient(180deg,#e30613 0.0% 16.7%,#111 16.7% 33.3%,#e30613 33.3% 50.0%,#111 50.0% 66.7%,#e30613 66.7% 83.3%,#111 83.3% 100.0%)}
+.c-athletic::before{--c:linear-gradient(90deg,#111 0.0% 14.3%,#fff 14.3% 28.6%,#111 28.6% 42.9%,#fff 42.9% 57.1%,#111 57.1% 71.4%,#fff 71.4% 85.7%,#111 85.7% 100.0%)}
+.c-atletico-go::before{--c:linear-gradient(180deg,#e30613 0.0% 16.7%,#111 16.7% 33.3%,#e30613 33.3% 50.0%,#111 50.0% 66.7%,#e30613 66.7% 83.3%,#111 83.3% 100.0%)}
+.c-botafogo::before{--c:linear-gradient(90deg,#111 0.0% 14.3%,#fff 14.3% 28.6%,#111 28.6% 42.9%,#fff 42.9% 57.1%,#111 57.1% 71.4%,#fff 71.4% 85.7%,#111 85.7% 100.0%)}
+.c-botafogo-sp::before{--c:linear-gradient(180deg,#fff 0 38%,#e30613 38% 49%,#fff 49% 54%,#111 54% 65%,#fff 65%)}
+.c-ceara::before{--c:linear-gradient(90deg,#111 0.0% 14.3%,#fff 14.3% 28.6%,#111 28.6% 42.9%,#fff 42.9% 57.1%,#111 57.1% 71.4%,#fff 71.4% 85.7%,#111 85.7% 100.0%)}
+.c-chapecoense::before{--c:linear-gradient(90deg,#fff 0 14%,#074 14% 86%,#fff 86%)}
+.c-crb::before{--c:linear-gradient(180deg,#fff 0 38%,#e30613 38% 49%,#fff 49% 54%,#e30613 54% 65%,#fff 65%)}
+.c-criciuma::before{--c:linear-gradient(180deg,#fbc404 0 38%,#111 38% 49%,#fbc404 49% 54%,#fff 54% 65%,#fbc404 65%)}
+.c-cuiaba::before{--c:linear-gradient(90deg,#006030 0 14%,#fe0 14% 86%,#006030 86%)}
+.c-ferroviaria::before{--c:linear-gradient(90deg,#fff 0 14%,#58141e 14% 86%,#fff 86%)}
+.c-goias::before{--c:linear-gradient(90deg,#fff 0 14%,#00563b 14% 86%,#fff 86%)}
+.c-inter-de-limeira::before{--c:linear-gradient(90deg,#111 0.0% 14.3%,#fff 14.3% 28.6%,#111 28.6% 42.9%,#fff 42.9% 57.1%,#111 57.1% 71.4%,#fff 71.4% 85.7%,#111 85.7% 100.0%)}
+.c-internacional::before{--c:linear-gradient(90deg,#fff 0 14%,#e30613 14% 86%,#fff 86%)}
+.c-maringa::before{--c:linear-gradient(90deg,#111 0.0% 14.3%,#fff 14.3% 28.6%,#111 28.6% 42.9%,#fff 42.9% 57.1%,#111 57.1% 71.4%,#fff 71.4% 85.7%,#111 85.7% 100.0%)}
+.c-nautico::before{--c:linear-gradient(90deg,#e30613 0.0% 14.3%,#fff 14.3% 28.6%,#e30613 28.6% 42.9%,#fff 42.9% 57.1%,#e30613 57.1% 71.4%,#fff 71.4% 85.7%,#e30613 85.7% 100.0%)}
+.c-operario-pr::before{--c:linear-gradient(90deg,#111 0.0% 14.3%,#fff 14.3% 28.6%,#111 28.6% 42.9%,#fff 42.9% 57.1%,#111 57.1% 71.4%,#fff 71.4% 85.7%,#111 85.7% 100.0%)}
+.c-remo::before{--c:linear-gradient(90deg,#fff 0 14%,#111533 14% 86%,#fff 86%)}
+.c-santa-cruz::before{--c:linear-gradient(180deg,#111 0.0% 16.7%,#e30613 16.7% 33.3%,#fff 33.3% 50.0%,#111 50.0% 66.7%,#e30613 66.7% 83.3%,#fff 83.3% 100.0%)}
+.c-sao-bernardo::before{--c:linear-gradient(90deg,#111 0 14%,#fff000 14% 86%,#111 86%)}
+.c-sport::before{--c:linear-gradient(180deg,#e30613 0.0% 16.7%,#111 16.7% 33.3%,#e30613 33.3% 50.0%,#111 50.0% 66.7%,#e30613 66.7% 83.3%,#111 83.3% 100.0%)}
+.c-selecao-brasileira::before{--c:linear-gradient(90deg,#19ae47 0 14%,#ffdc02 14% 86%,#19ae47 86%)}
