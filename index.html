@@ -27,7 +27,18 @@ input{width:100%;font-size:16px;min-height:48px;padding:0 14px;font:inherit;colo
 label{display:grid;gap:6px;color:var(--soft);font-size:15px}
 select{width:100%;min-height:48px;padding:0 12px;font:inherit;font-size:16px;color:var(--ink);background:#1b1f24;border:1px solid var(--line);border-radius:4px}
 .escolhas{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-#dia{cursor:pointer;-webkit-appearance:none;appearance:none}
+#dias{display:flex;flex-wrap:wrap;gap:8px}
+#dias button{display:grid;align-content:center;min-height:68px;padding:8px 14px;border-color:var(--line);color:var(--ink);text-align:left}
+#dias small{font-weight:500;font-size:14px;color:var(--soft)}
+#dias [aria-pressed=true],#cal [aria-pressed=true]{background:var(--gold);border-color:var(--gold);color:#111}
+#dias [aria-pressed=true] small{color:#111}
+#cal{max-width:420px;padding:12px;border:1px solid var(--line);border-radius:4px}
+.mes{display:flex;align-items:center;justify-content:space-between;font-weight:700}
+.mes button{min-width:46px;padding:0}
+.grade{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin-top:10px;text-align:center}
+.grade span{color:var(--soft);font-size:14px}
+.grade button{min-height:44px;padding:0}
+#cal button:disabled{border-color:transparent;color:#8a9097;font-weight:400;cursor:default}
 #limpar{justify-self:start}
 #aviso button{display:block;margin-top:16px}
 #pastas{display:flex;flex-wrap:wrap;gap:8px}
@@ -58,13 +69,19 @@ a{color:var(--ink);text-underline-offset:3px}
 #aviso{padding:40px 0;color:var(--soft)}
 footer{padding-block:24px 48px;border-top:1px solid var(--line);color:var(--soft);font-size:15px}
 footer p{max-width:68ch;margin:0}
-@media(max-width:680px){article{grid-template-columns:minmax(0,1fr)}.acoes button{flex:1 1 150px}.brand img{width:68px}}
+@media(max-width:680px){#dias button{flex:1 1 30%}article{grid-template-columns:minmax(0,1fr)}.acoes button{flex:1 1 150px}.brand img{width:68px}}
 </style>
 </head>
 <body>
 <header>
   <div class="brand"><img src="img/logo.png" alt="Logo do +3 Minutos" width="300" height="306"><div><h1>Posts do +3 Minutos</h1><p>Copie a legenda, salve a imagem e poste.</p></div></div>
-  <form id="filtros"><input id="busca" type="search" placeholder="Buscar jogador, time ou assunto" aria-label="Buscar posts" autocomplete="off"><div class="escolhas"><label>Data da postagem<input type="date" id="dia"></label><label>Time<select id="time"></select></label></div><div id="pastas" role="group" aria-label="Escolher a pasta"></div><button type="button" id="limpar" hidden>Limpar filtros</button></form>
+  <form id="filtros">
+    <div id="dias" role="group" aria-label="Escolher o dia"></div>
+    <div id="cal" hidden></div>
+    <div class="escolhas"><label>Buscar<input id="busca" type="search" placeholder="Ex.: Vini Jr" autocomplete="off"></label><label>Time<select id="time"></select></label></div>
+    <div id="pastas" role="group" aria-label="Escolher a pasta"></div>
+    <button type="button" id="limpar" hidden>Limpar filtros</button>
+  </form>
 </header>
 <main><p id="aviso" role="status">Carregando os posts…</p><div id="lista"></div></main>
 <footer><p>Confira a notícia antes de postar, porque ela pode ter mudado. As fotos pertencem aos autores creditados em cada post: o crédito não substitui a autorização de uso.</p></footer>
@@ -72,7 +89,7 @@ footer p{max-width:68ch;margin:0}
 {
 const $=i=>document.getElementById(i);
 const PASTAS=[['times','Times'],['transferencias','Transferências'],['declaracoes','Declarações'],['fofocas','Fofocas'],['outros','Outros']];
-let posts=[],series=[],pasta='',salvar=null;
+let posts=[],series=[],pasta='',dia='',mes=null,salvar=null;
 const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
 const norm=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
 async function copiar(b,p,texto){
@@ -119,8 +136,42 @@ function blocoDia(dia,lista,aberto){
   }
   return d;
 }
+const dois=n=>String(n).padStart(2,'0');
+const texto=d=>dois(d.getDate())+'/'+dois(d.getMonth()+1)+'/'+d.getFullYear();
+const comPosts=()=>unicos(posts.map(p=>p.data)).sort((x,y)=>ordem(y).localeCompare(ordem(x)));
+const noDia=x=>posts.filter(p=>p.data===x).length;
+function escolher(x){dia=x;$('cal').hidden=true;mostrar();$('dias').querySelector('[aria-pressed=true]').focus()}
+function apelido(x){
+  const h=new Date(),o=new Date(h.getFullYear(),h.getMonth(),h.getDate()-1);
+  if(x===texto(h))return 'Hoje';if(x===texto(o))return 'Ontem';
+  const [a,m,n]=x.split('/').reverse().map(Number),s=new Date(a,m-1,n).toLocaleDateString('pt-BR',{weekday:'long'}).split('-')[0];
+  return s[0].toUpperCase()+s.slice(1);
+}
+function botoesDia(){
+  const todos=comPosts(),v=todos.slice(0,4);if(dia&&!v.includes(dia))v[3]=dia;
+  const bt=(cima,baixo,on,f)=>{const b=el('button','',cima);b.type='button';b.append(el('small','',baixo));b.setAttribute('aria-pressed',on);b.onclick=f;return b};
+  const c=bt('Outro dia','Abrir calendário',false,()=>{const a=$('cal').hidden;$('cal').hidden=!a;if(a){mes=null;calendario()}c.setAttribute('aria-expanded',a)});
+  c.removeAttribute('aria-pressed');c.setAttribute('aria-expanded',!$('cal').hidden);
+  $('dias').replaceChildren(bt('Todos',quantos(posts.length),!dia,()=>escolher('')),...v.map(x=>bt(apelido(x)+' '+x.slice(0,5),quantos(noDia(x)),x===dia,()=>escolher(x))),c);
+}
+function calendario(){
+  const d=comPosts(),n=x=>{const [a,m]=x.split('/').reverse().map(Number);return a*12+m-1};
+  if(mes===null)mes=n(dia||d[0]);
+  const a=Math.floor(mes/12),m=mes%12,g=el('div','grade'),t=el('div','mes');
+  const seta=(s,r,x,off)=>{const b=el('button','',s);b.type='button';b.setAttribute('aria-label',r);b.disabled=off;b.onclick=()=>{mes+=x;calendario();($("cal").querySelector("[aria-label=\""+r+"\"]:enabled")||$("cal").querySelector("button:enabled")).focus()};return b};
+  t.append(seta('‹','Mês anterior',-1,mes<=n(d[d.length-1])),el('span','',new Date(a,m,1).toLocaleDateString('pt-BR',{month:'long',year:'numeric'})),seta('›','Próximo mês',1,mes>=n(d[0])));
+  g.append(...['dom','seg','ter','qua','qui','sex','sáb'].map(s=>el('span','',s)));
+  for(let i=1;i<=new Date(a,m+1,0).getDate();i++){
+    const x=texto(new Date(a,m,i)),q=noDia(x),b=el('button','',i);b.type='button';b.disabled=!q;
+    b.setAttribute('aria-label',x+', '+(q?quantos(q):'sem posts'));b.setAttribute('aria-pressed',x===dia);
+    if(i===1)b.style.gridColumnStart=new Date(a,m,1).getDay()+1;
+    b.onclick=()=>escolher(x);g.append(b);
+  }
+  $('cal').replaceChildren(t,g);
+}
 function mostrar(){
-  const q=norm($('busca').value.trim()),dia=$('dia').value.split('-').reverse().join('/'),time=$('time').value;
+  if(posts.length)botoesDia();
+  const q=norm($('busca').value.trim()),time=$('time').value;
   const base=posts.filter(p=>(!dia||p.data===dia)&&(!time||p.times.includes(time))&&norm(p.titulo+' '+p.legenda+' '+p.times.join(' ')).includes(q));
   const v=base.filter(p=>!pasta||pastaDe(p)===pasta);
   $('pastas').replaceChildren(...[['','Todas'],...PASTAS].map(([id,nome])=>{
@@ -136,7 +187,7 @@ function mostrar(){
   if(!v.length)$('aviso').textContent=!posts.length?'Ainda não há posts.':'Nenhum post'+(time?' de '+time:'')+(dia?' no dia '+dia:'')+(pasta?' na pasta '+PASTAS.find(x=>x[0]===pasta)[1]:'')+(q?' com essa busca':'')+'.';
   if(!v.length&&dia){
     const u=unicos(posts.filter(p=>!time||p.times.includes(time)).map(p=>p.data)).sort((x,y)=>ordem(y).localeCompare(ordem(x)))[0];
-    if(u&&u!==dia){const b=el('button','','Ver o dia '+u);b.type='button';b.onclick=()=>{$('dia').value=u.split('/').reverse().join('-');mostrar();$('dia').focus()};$('aviso').append(b)}
+    if(u&&u!==dia){const b=el('button','','Ver o dia '+u);b.type='button';b.onclick=()=>escolher(u);$('aviso').append(b)}
   }
 }
 function filtros(){
@@ -147,11 +198,10 @@ const n=x=>posts.filter(p=>p.times.includes(x)).length;
   const todos=series.flatMap(s=>s.times),fora=az(unicos(posts.flatMap(p=>p.times)).filter(x=>!todos.includes(x)));
   $('time').replaceChildren(op('','Todos os times'),...series.map(s=>grupo(s.nome,az(s.times))),...(fora.length?[grupo('Outros',fora)]:[]));
 }
-const limpar=()=>{pasta='';$('busca').value=$('dia').value=$('time').value='';mostrar()};
+const limpar=()=>{pasta='';dia='';$('cal').hidden=true;$('busca').value=$('time').value='';mostrar()};
 $('limpar').onclick=()=>{limpar();$('pastas').firstChild.focus()};
-$('dia').onclick=()=>{try{$('dia').showPicker()}catch(e){}};
 const ir=()=>{const id=location.hash.slice(1),p=posts.find(p=>p.id===id||'dia-'+ordem(p.data)===id);if(!p)return;if(!$(id))limpar();$('dia-'+ordem(p.data)).open=true;$(id).scrollIntoView()};
-$('dia').onchange=$('time').onchange=mostrar;
+$('time').onchange=mostrar;
 $('filtros').onsubmit=e=>e.preventDefault();
 $('busca').oninput=mostrar;
 addEventListener('hashchange',ir);
