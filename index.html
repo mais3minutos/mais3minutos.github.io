@@ -23,10 +23,13 @@ header{padding-block:24px 22px}
 h1{font:400 clamp(32px,6vw,48px)/1.08 Anton,Impact,sans-serif;margin:0}
 .brand p{margin:6px 0 0;color:var(--soft)}
 form{display:grid;gap:12px;margin-top:22px}
-input{width:100%;min-height:48px;padding:0 14px;font:inherit;color:var(--ink);background:#1b1f24;border:1px solid var(--line);border-radius:4px}
+input{width:100%;font-size:16px;min-height:48px;padding:0 14px;font:inherit;color:var(--ink);background:#1b1f24;border:1px solid var(--line);border-radius:4px}
 label{display:grid;gap:6px;color:var(--soft);font-size:15px}
 select{width:100%;min-height:48px;padding:0 12px;font:inherit;font-size:16px;color:var(--ink);background:#1b1f24;border:1px solid var(--line);border-radius:4px}
 .escolhas{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+#dia{cursor:pointer;-webkit-appearance:none;appearance:none}
+#limpar{justify-self:start}
+#aviso button{display:block;margin-top:16px}
 #pastas{display:flex;flex-wrap:wrap;gap:8px}
 button{font:700 16px/1.2 Inter,"Segoe UI",Arial,sans-serif;min-height:46px;padding:0 18px;border:1px solid var(--gold);border-radius:4px;background:none;color:var(--gold);cursor:pointer}
 #pastas button{padding:0 14px;border-color:var(--line);color:var(--ink);font-weight:500}
@@ -61,7 +64,7 @@ footer p{max-width:68ch;margin:0}
 <body>
 <header>
   <div class="brand"><img src="img/logo.png" alt="Logo do +3 Minutos" width="300" height="306"><div><h1>Posts do +3 Minutos</h1><p>Copie a legenda, salve a imagem e poste.</p></div></div>
-  <form id="filtros"><input id="busca" type="search" placeholder="Buscar jogador, time ou assunto" aria-label="Buscar posts" autocomplete="off"><div class="escolhas"><label>Dia da postagem<select id="dia"></select></label><label>Time<select id="time"></select></label></div><div id="pastas" role="group" aria-label="Escolher a pasta"></div></form>
+  <form id="filtros"><input id="busca" type="search" placeholder="Buscar jogador, time ou assunto" aria-label="Buscar posts" autocomplete="off"><div class="escolhas"><label>Data da postagem<input type="date" id="dia"></label><label>Time<select id="time"></select></label></div><div id="pastas" role="group" aria-label="Escolher a pasta"></div><button type="button" id="limpar" hidden>Limpar filtros</button></form>
 </header>
 <main><p id="aviso" role="status">Carregando os posts…</p><div id="lista"></div></main>
 <footer><p>Confira a notícia antes de postar, porque ela pode ter mudado. As fotos pertencem aos autores creditados em cada post: o crédito não substitui a autorização de uso.</p></footer>
@@ -69,7 +72,7 @@ footer p{max-width:68ch;margin:0}
 {
 const $=i=>document.getElementById(i);
 const PASTAS=[['times','Times'],['transferencias','Transferências'],['declaracoes','Declarações'],['fofocas','Fofocas'],['outros','Outros']];
-let posts=[],pasta='',salvar=null;
+let posts=[],series=[],pasta='',salvar=null;
 const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
 const norm=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
 async function copiar(b,p,texto){
@@ -117,7 +120,7 @@ function blocoDia(dia,lista,aberto){
   return d;
 }
 function mostrar(){
-  const q=norm($('busca').value.trim()),dia=$('dia').value,time=$('time').value;
+  const q=norm($('busca').value.trim()),dia=$('dia').value.split('-').reverse().join('/'),time=$('time').value;
   const base=posts.filter(p=>(!dia||p.data===dia)&&(!time||p.times.includes(time))&&norm(p.titulo+' '+p.legenda+' '+p.times.join(' ')).includes(q));
   const v=base.filter(p=>!pasta||pastaDe(p)===pasta);
   $('pastas').replaceChildren(...[['','Todas'],...PASTAS].map(([id,nome])=>{
@@ -128,20 +131,32 @@ function mostrar(){
   const dias=unicos(v.map(p=>p.data)).sort((x,y)=>ordem(y).localeCompare(ordem(x)));
   const filtrou=!!(q||dia||time||pasta);
   $('lista').replaceChildren(...dias.map((x,i)=>blocoDia(x,v.filter(p=>p.data===x),filtrou||i===0)));
+  $('limpar').hidden=!filtrou;
   $('aviso').hidden=v.length>0;
-  if(!v.length)$('aviso').textContent=posts.length?'Nenhum post aqui ainda. Escolha outra pasta, outro dia ou outro time.':'Ainda não há posts.';
+  if(!v.length)$('aviso').textContent=!posts.length?'Ainda não há posts.':'Nenhum post'+(time?' de '+time:'')+(dia?' no dia '+dia:'')+(pasta?' na pasta '+PASTAS.find(x=>x[0]===pasta)[1]:'')+(q?' com essa busca':'')+'.';
+  if(!v.length&&dia){
+    const u=unicos(posts.filter(p=>!time||p.times.includes(time)).map(p=>p.data)).sort((x,y)=>ordem(y).localeCompare(ordem(x)))[0];
+    if(u&&u!==dia){const b=el('button','','Ver o dia '+u);b.type='button';b.onclick=()=>{$('dia').value=u.split('/').reverse().join('-');mostrar();$('dia').focus()};$('aviso').append(b)}
+  }
 }
 function filtros(){
   const op=(v,t)=>{const o=el('option','',t);o.value=v;return o};
-  $('dia').replaceChildren(op('','Todos os dias'),...unicos(posts.map(p=>p.data)).sort((x,y)=>ordem(y).localeCompare(ordem(x))).map(x=>op(x,x+' ('+posts.filter(p=>p.data===x).length+')')));
-  $('time').replaceChildren(op('','Todos os times'),...unicos(posts.flatMap(p=>p.times)).sort((x,y)=>x.localeCompare(y,'pt-BR')).map(x=>op(x,x)));
+const n=x=>posts.filter(p=>p.times.includes(x)).length;
+  const grupo=(nome,l)=>{const g=el('optgroup');g.label=nome;g.append(...l.map(x=>op(x,n(x)?x+' ('+n(x)+')':x)));return g};
+  const az=l=>[...l].sort((x,y)=>x.localeCompare(y,'pt-BR'));
+  const todos=series.flatMap(s=>s.times),fora=az(unicos(posts.flatMap(p=>p.times)).filter(x=>!todos.includes(x)));
+  $('time').replaceChildren(op('','Todos os times'),...series.map(s=>grupo(s.nome,az(s.times))),...(fora.length?[grupo('Outros',fora)]:[]));
 }
-const ir=()=>{const id=location.hash.slice(1),p=posts.find(p=>p.id===id||'dia-'+ordem(p.data)===id);if(!p)return;if(!$(id)){pasta='';$('busca').value=$('dia').value=$('time').value='';mostrar()}$('dia-'+ordem(p.data)).open=true;$(id).scrollIntoView()};
+const limpar=()=>{pasta='';$('busca').value=$('dia').value=$('time').value='';mostrar()};
+$('limpar').onclick=()=>{limpar();$('pastas').firstChild.focus()};
+$('dia').onclick=()=>{try{$('dia').showPicker()}catch(e){}};
+const ir=()=>{const id=location.hash.slice(1),p=posts.find(p=>p.id===id||'dia-'+ordem(p.data)===id);if(!p)return;if(!$(id))limpar();$('dia-'+ordem(p.data)).open=true;$(id).scrollIntoView()};
 $('dia').onchange=$('time').onchange=mostrar;
 $('filtros').onsubmit=e=>e.preventDefault();
 $('busca').oninput=mostrar;
 addEventListener('hashchange',ir);
-fetch('posts.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw 0;return r.json()}).then(j=>{posts=j;filtros();mostrar();ir()}).catch(()=>{$('aviso').textContent='Os posts não carregaram. Atualize a página para tentar de novo.'});
+const ler=u=>fetch(u,{cache:'no-cache'}).then(r=>{if(!r.ok)throw 0;return r.json()});
+Promise.all([ler('posts.json'),ler('times.json').catch(()=>[])]).then(([j,s])=>{posts=j;series=s;filtros();mostrar();ir()}).catch(()=>{$('aviso').textContent='Os posts não carregaram. Atualize a página para tentar de novo.'});
 if(window.claude?.use)claude.use('downloads').then(d=>{if(d){salvar=d;if(posts.length)mostrar()}}).catch(()=>{});
 else salvar={async save({filename,data}){const u=URL.createObjectURL(data),k=el('a');k.href=u;k.download=filename;document.body.append(k);k.click();k.remove();setTimeout(()=>URL.revokeObjectURL(u),30000)}};
 }

@@ -1,0 +1,52 @@
+[
+ {
+  "nome": "Série A 2027",
+  "times": [
+   "Athletico-PR",
+   "Atlético-MG",
+   "Bahia",
+   "Bragantino",
+   "Corinthians",
+   "Coritiba",
+   "Cruzeiro",
+   "Flamengo",
+   "Fluminense",
+   "Fortaleza",
+   "Grêmio",
+   "Juventude",
+   "Mirassol",
+   "Novorizontino",
+   "Palmeiras",
+   "Santos",
+   "São Paulo",
+   "Vasco",
+   "Vila Nova",
+   "Vitória"
+  ]
+ },
+ {
+  "nome": "Série B 2027",
+  "times": [
+   "Athletic",
+   "Atlético-GO",
+   "Botafogo",
+   "Botafogo-SP",
+   "Ceará",
+   "Chapecoense",
+   "CRB",
+   "Criciúma",
+   "Cuiabá",
+   "Ferroviária",
+   "Goiás",
+   "Inter de Limeira",
+   "Internacional",
+   "Maringá",
+   "Náutico",
+   "Operário-PR",
+   "Remo",
+   "Santa Cruz",
+   "São Bernardo",
+   "Sport"
+  ]
+ }
+]
