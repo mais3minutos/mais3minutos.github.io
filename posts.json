@@ -1,5 +1,37 @@
 [
  {
+  "id": "ademir-perto-do-botafogo",
+  "data": "26/12/2026",
+  "pasta": "transferencias",
+  "titulo": "Ademir está perto do Botafogo",
+  "selo": "Mercado",
+  "times": [
+   "Botafogo",
+   "Bahia"
+  ],
+  "situacao": "Acerto encaminhado: segundo o Lance! e o jornalista Venê Casagrande, faltam as assinaturas. Sem anúncio oficial encontrado até 26/12.",
+  "imagem": "img/ademir-perto-do-botafogo.jpg",
+  "legenda": "O Botafogo está perto de fechar com Ademir, do Bahia! 🔥⚫⚪\n\nQuem informa é o jornalista Lucas Rossafa: o acerto pra 2027 está encaminhado e tem o aval do técnico Paulo Pezzolano. Mas calma, ainda não há anúncio oficial dos clubes.\n\nO contrato do atacante de 31 anos com o Bahia acaba agora em dezembro. Foram 188 jogos com a camisa do Tricolor. No Fogão, a missão seria ajudar o time a subir na Série B.\n\nBotafoguense, gostou do nome ou esperava mais? 👇\n\nMarca aquele amigo que não larga o Fogão.\n\n📸 Felipe Oliveira\n📰 Fonte: Lucas Rossafa\n\n#Ademir #Botafogo #Bahia #MercadoDaBola #Mais3Minutos",
+  "fontes": [
+   {
+    "nome": "Lance!",
+    "url": "https://www.lance.com.br/botafogo/botafogo-acerta-contratacao-de-ademir-do-bahia-para-a-disputa-da-serie-b.html"
+   },
+   {
+    "nome": "FogãoNET",
+    "url": "https://www.fogaonet.com/noticias-do-botafogo/botafogo-encaminha-contratacao-ademir-bahia/"
+   },
+   {
+    "nome": "ecbahia.com",
+    "url": "https://www.ecbahia.com/mercado/ademir-fim-de-ciclo-no-bahia"
+   },
+   {
+    "nome": "A Tarde",
+    "url": "https://atarde.com.br/esportes/ecbahia/alem-de-william-jose-e-everaldo-bahia-tera-outras-saidas-no-ataque-1411655"
+   }
+  ]
+ },
+ {
   "id": "samuel-xavier-a-caminho-do-vitoria",
   "data": "26/12/2026",
   "pasta": "transferencias",
