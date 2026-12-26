@@ -1,5 +1,33 @@
 [
  {
+  "id": "samuel-xavier-a-caminho-do-vitoria",
+  "data": "26/12/2026",
+  "pasta": "transferencias",
+  "titulo": "Samuel Xavier a caminho do Vitória",
+  "selo": "Mercado",
+  "times": [
+   "Vitória",
+   "Fluminense"
+  ],
+  "situacao": "Acerto noticiado por Venê Casagrande e pela Itatiaia. Sem anúncio oficial encontrado até a manhã de 26/12.",
+  "imagem": "img/samuel-xavier-a-caminho-do-vitoria.jpg",
+  "legenda": "Samuel Xavier está a caminho do Vitória! ✈️🔴⚫\n\nO acerto é pra 2027, segundo o jornalista Venê Casagrande: um ano de contrato, com mais um se ele bater a meta de jogos. O lateral deve se apresentar no dia 3 de janeiro. O anúncio oficial do clube ainda não saiu.\n\nAos 36 anos, ele deixa o Fluminense com mais de 270 jogos, a Libertadores de 2023 e a Recopa de 2024. Botafogo e Inter também estavam na briga.\n\nE aí, torcedor do Leão: chega pra ser titular? 👇\n\nManda pra aquele amigo que é Vitória de coração.\n\n📸 Marina Garcia/Fluminense F.C.\n📰 Fonte: Venê Casagrande\n\n#SamuelXavier #Vitória #LeãoDaBarra #MercadoDaBola #Mais3Minutos",
+  "fontes": [
+   {
+    "nome": "Arena Rubro-Negra",
+    "url": "https://arenarubronegra.com/vitoria-fecha-contratacao-do-lateral-samuel-xavier/"
+   },
+   {
+    "nome": "A Tarde",
+    "url": "https://atarde.com.br/esportes/ecvitoria/vitoria-vence-concorrencia-e-contrata-destaque-do-fluminense-1413858"
+   },
+   {
+    "nome": "Itatiaia",
+    "url": "https://www.itatiaia.com.br/esportes/futebol/mercado-da-bola/vitoria-vence-concorrencia-do-botafogo-e-encaminha-contratacao-de-lateral-do-fluminense/"
+   }
+  ]
+ },
+ {
   "id": "samuel-xavier-vitoria",
   "data": "25/12/2026",
   "pasta": "transferencias",
